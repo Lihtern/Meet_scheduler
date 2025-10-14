@@ -1,0 +1,20 @@
+[
+  {
+    "name": "OBD",
+    "time": "09:00",
+    "date": "2025-10-07",
+    "duration_min": 60
+  },
+  {
+    "name": "Ukr Ps",
+    "time": "10:40",
+    "date": "2025-10-07",
+    "duration_min": 60
+  },
+  {
+    "name": "Th imo",
+    "time": "12:30",
+    "date": "2025-10-07",
+    "duration_min": 60
+  }
+]
