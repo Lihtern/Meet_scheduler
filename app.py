@@ -17,7 +17,7 @@ class MeetSchedulerApp(tk.Tk):
         super().__init__()
         self.title("Selenium Scheduler")
         self.geometry("1100x760")
-        setup_style(self)
+        self.palette = setup_style(self)
 
         self.links = safe_load(LINKS_FILE, {})
         self.schedule_data = safe_load(SCHEDULE_FILE, [])
@@ -70,8 +70,8 @@ class MeetSchedulerApp(tk.Tk):
             os.system(f"open '{DATA_DIR}'")
 
     def _card(self, parent, title: str):
-        frame = ttk.Frame(parent, style="Card.TFrame", padding=12)
-        ttk.Label(frame, text=title, style="TLabel", font=("Segoe UI", 12, "bold")).pack(anchor=tk.W, pady=(0,8))
+        frame = ttk.Frame(parent, style="Card.TFrame", padding=(18, 16))
+        ttk.Label(frame, text=title, style="CardTitle.TLabel").pack(anchor=tk.W, pady=(0, 10))
         return frame
 
     def create_widgets(self):
@@ -82,7 +82,21 @@ class MeetSchedulerApp(tk.Tk):
 
         left = self._card(self.tab_links, "Links DB (name → Meet URL)")
         left.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=6, pady=6)
-        self.links_listbox = tk.Listbox(left, width=50, height=20, bg="#232323", fg="#e5e5e5", highlightthickness=0, selectbackground="#5e9cff")
+        self.links_listbox = tk.Listbox(
+            left,
+            width=50,
+            height=20,
+            bg=self.palette["surface"],
+            fg=self.palette["text"],
+            highlightthickness=1,
+            highlightbackground=self.palette["border"],
+            highlightcolor=self.palette["border"],
+            selectbackground=self.palette["accent"],
+            selectforeground=self.palette["accent_text"],
+            relief=tk.FLAT,
+            activestyle="none",
+            exportselection=False,
+        )
         self.links_listbox.pack(fill=tk.BOTH, expand=True)
         btn_frame = ttk.Frame(left); btn_frame.pack(pady=8)
         ttk.Button(btn_frame, text="Add", command=self.add_link).grid(row=0, column=0, padx=4)
@@ -119,7 +133,21 @@ class MeetSchedulerApp(tk.Tk):
         ttk.Button(sch_btn_frame, text="Stop Scheduler", command=self.stop_scheduler).grid(row=0, column=4, padx=4)
 
         troot = self._card(self.tab_templates, "Templates"); troot.pack(fill=tk.BOTH, expand=True, padx=6, pady=6)
-        self.templates_listbox = tk.Listbox(troot, width=50, height=10, bg="#232323", fg="#e5e5e5", highlightthickness=0, selectbackground="#7bd389")
+        self.templates_listbox = tk.Listbox(
+            troot,
+            width=50,
+            height=10,
+            bg=self.palette["surface"],
+            fg=self.palette["text"],
+            highlightthickness=1,
+            highlightbackground=self.palette["border"],
+            highlightcolor=self.palette["border"],
+            selectbackground=self.palette["accent"],
+            selectforeground=self.palette["accent_text"],
+            relief=tk.FLAT,
+            activestyle="none",
+            exportselection=False,
+        )
         self.templates_listbox.pack(fill=tk.X)
         tpl_btns = ttk.Frame(troot); tpl_btns.pack(pady=8)
         ttk.Button(tpl_btns, text="Load Template → Today", command=self.load_template_to_today).grid(row=0, column=0, padx=4)
